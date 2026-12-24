@@ -1,1 +1,1 @@
-playwright>=1.40
+# Nada pra instalar: só a biblioteca padrão do Python 3.10 ou mais novo.

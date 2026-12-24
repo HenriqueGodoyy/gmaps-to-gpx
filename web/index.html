@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>maps2gpx: rota do Google Maps em GPX</title>
+  <meta name="description" content="Cole o link de uma rota do Google Maps, confira no mapa e baixe o GPX com altimetria.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c3f'/%3E%3Cpath d='M9 23c9 0 2-14 14-14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='23' r='3.5' fill='%23fff'/%3E%3Ccircle cx='23' cy='9' r='4.5' fill='%23f0555b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-tela="inicio">
+
+<div class="painel">
+  <header>
+    <a class="marca" href="/"><svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1d5c3f"/>
+        <path d="M9 23c9 0 2-14 14-14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="9" cy="23" r="3.5" fill="#fff"/><circle cx="23" cy="9" r="4.5" fill="#f0555b"/>
+      </svg>maps2gpx</a>
+  </header>
+
+  <main>
+    <div class="chamada">
+      <h1>Cole o link do Google Maps, baixe o GPX</h1>
+      <p>Rota de bike, a pé ou de carro, já com altimetria, pra usar no Garmin ou em qualquer aplicativo que abra GPX.</p>
+    </div>
+
+    <form id="formulario" novalidate>
+      <label for="link">Link da rota</label>
+      <div class="campo">
+        <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="https://maps.app.goo.gl/..." aria-describedby="recado">
+        <button type="submit" id="tracar">Traçar rota</button>
+      </div>
+      <p id="recado" role="alert"></p>
+    </form>
+
+    <ol class="passos">
+      <li>Abra a rota no Google Maps, com partida e destino.</li>
+      <li>Toque em <b>Compartilhar</b> e copie o link. No computador, serve o endereço da barra do navegador.</li>
+      <li>Cole ali em cima.</li>
+    </ol>
+
+    <section id="resultado" aria-labelledby="nome" hidden>
+      <h2 id="nome" tabindex="-1"></h2>
+
+      <fieldset class="modos" id="modos">
+        <legend class="so-leitor">Modo</legend>
+        <label><input type="radio" name="modo" value="bike"><span>Bike</span></label>
+        <label><input type="radio" name="modo" value="pe"><span>A pé</span></label>
+        <label><input type="radio" name="modo" value="carro"><span>Carro</span></label>
+      </fieldset>
+
+      <ul class="avisos" id="avisos"></ul>
+
+      <fieldset class="opcoes" id="opcoes">
+        <legend>Caminhos possíveis</legend>
+      </fieldset>
+
+      <dl class="numeros">
+        <div class="grande"><dt>Distância</dt><dd id="distancia"></dd></div>
+        <div><dt>Subida</dt><dd id="subida"></dd></div>
+        <div><dt>Descida</dt><dd id="descida"></dd></div>
+        <div><dt>Tempo estimado</dt><dd id="tempo"></dd></div>
+      </dl>
+
+      <figure class="perfil" id="perfil">
+        <figcaption>Altimetria <span id="extremos"></span></figcaption>
+        <div class="grafico" id="grafico" role="slider" tabindex="0" aria-label="Altitude ao longo da rota" aria-valuemin="0"></div>
+      </figure>
+
+      <details>
+        <summary>Como mandar pro Garmin</summary>
+        <p><b>Garmin Connect na web:</b> Treino e Planejamento, Percursos, Importar. Depois, Enviar para o dispositivo.</p>
+        <p><b>Cabo USB:</b> copie o arquivo pra pasta <code>GARMIN/NewFiles</code> do aparelho.</p>
+      </details>
+
+      <div class="entrega">
+        <button type="button" id="baixar">Baixar GPX</button>
+        <p id="arquivo"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Traçado por <a href="https://github.com/valhalla/valhalla">Valhalla</a> no servidor da
+    <a href="https://www.fossgis.de/">FOSSGIS</a>. Dados de
+    <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>.
+  </footer>
+</div>
+
+<div class="palco">
+  <div id="mapa" role="region" aria-label="Mapa da rota"></div>
+  <p id="orientacao"></p>
+</div>
+
+</body>
+</html>

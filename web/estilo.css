@@ -1,0 +1,287 @@
+/* Cores de sinalização de trilha: verde de placa nos botões, vermelho com borda branca na rota. */
+:root {
+  color-scheme: light dark;
+  --papel: #f3f6f3;
+  --cartao: #ffffff;
+  --tinta: #16211b;
+  --tinta-2: #55625a;
+  --linha: #dbe2dc;
+  --placa: #1d5c3f;
+  --placa-forte: #154a32;
+  --sobre-placa: #ffffff;
+  --rota: #d3222a;
+  --contorno: #ffffff;
+  --alternativa: #6b7a71;
+  --selecionado: #ffffff;
+  --erro: #a8161d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #0f1512;
+    --cartao: #17201b;
+    --tinta: #e8efea;
+    --tinta-2: #9caba2;
+    --linha: #2b3830;
+    --placa: #46b483;
+    --placa-forte: #5cc596;
+    --sobre-placa: #08130d;
+    --rota: #f0555b;
+    --contorno: #0f1512;
+    --alternativa: #91a197;
+    --selecionado: #3a4b41;
+    --erro: #ff8f93;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1rem/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+a { color: inherit; text-underline-offset: 2px; }
+h1, h2, p, dl, dd, figure, fieldset, ol, ul { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--placa); outline-offset: 2px; }
+h2:focus { outline: none; }
+
+.so-leitor, [data-tela="rota"] form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.marca svg { width: 1.9rem; height: 1.9rem; }
+
+/* ------------------------------------------------------------- formulário */
+form label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.campo {
+  display: flex;
+  gap: .4rem;
+  padding: .4rem;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+.campo:focus-within { border-color: var(--placa); box-shadow: 0 0 0 3px color-mix(in srgb, var(--placa) 25%, transparent); }
+.campo input {
+  flex: 1;
+  min-width: 0;
+  padding: .55rem .7rem;
+  border: 0;
+  background: none;
+  text-overflow: ellipsis;
+}
+.campo input:focus { outline: none; }
+.campo input::placeholder { color: var(--tinta-2); opacity: .8; }
+
+.campo button, #baixar {
+  padding: .55rem 1.1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--placa);
+  color: var(--sobre-placa);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.campo button:hover, #baixar:hover { background: var(--placa-forte); }
+.campo button:disabled { opacity: .65; cursor: progress; }
+
+#recado { color: var(--erro); font-weight: 550; }
+#recado:not(:empty) { margin-top: .6rem; }
+
+/* ----------------------------------------------------------- tela inicial */
+[data-tela="inicio"] { background: var(--papel) url("/relevo.svg") center / cover no-repeat fixed; }
+[data-tela="inicio"] .palco { display: none; }
+[data-tela="inicio"] .painel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 44rem;
+  margin: auto;
+  padding: 1.5rem 1.25rem;
+}
+[data-tela="inicio"] main { margin: auto 0; padding: 2.5rem 0; }
+[data-tela="inicio"] .campo { box-shadow: 0 10px 30px -18px rgb(10 40 25 / .5); }
+[data-tela="inicio"] .campo:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--placa) 25%, transparent); }
+[data-tela="inicio"] .campo input { font-size: 1.1rem; }
+
+.chamada { margin-bottom: 2rem; }
+.chamada p { max-width: 34rem; margin-top: .9rem; color: var(--tinta-2); font-size: 1.15rem; }
+h1 {
+  font-size: clamp(2.1rem, 7vw, 3.4rem);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.passos { margin-top: 1.5rem; padding-left: 1.3rem; color: var(--tinta-2); }
+.passos li { padding-left: .3rem; }
+.passos b { color: var(--tinta); }
+
+footer { color: var(--tinta-2); font-size: .82rem; }
+
+/* ---------------------------------------------------------- tela da rota */
+[data-tela="rota"] .chamada, [data-tela="rota"] .passos { display: none; }
+[data-tela="rota"] { display: flex; flex-direction: column; }
+[data-tela="rota"] .palco { order: -1; height: 46dvh; }
+[data-tela="rota"] .painel { display: grid; gap: 1.1rem; padding: 1.1rem; }
+
+.palco { position: relative; }
+#mapa { isolation: isolate; height: 100%; background: var(--linha); font: inherit; }
+#orientacao {
+  position: absolute;
+  top: 10px;
+  left: 56px;
+  max-width: min(27rem, 100% - 66px);
+  padding: .5rem .75rem;
+  border-radius: 8px;
+  background: var(--cartao);
+  box-shadow: 0 2px 10px rgb(0 0 0 / .25);
+  font-size: .88rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+#resultado { display: grid; gap: 1.1rem; margin-top: 1.4rem; transition: opacity .15s; }
+#resultado[aria-busy="true"] { opacity: .5; }
+h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; overflow-wrap: anywhere; }
+
+.modos { display: flex; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--tinta) 8%, transparent); }
+.modos label { flex: 1; }
+.modos span { display: block; padding: .35rem; border-radius: 7px; text-align: center; cursor: pointer; }
+.modos input { position: absolute; opacity: 0; }
+.modos input:checked + span { background: var(--selecionado); font-weight: 650; box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
+.modos input:focus-visible + span { outline: 3px solid var(--placa); }
+
+.opcoes legend { margin-bottom: .3rem; color: var(--tinta-2); font-size: .88rem; }
+.opcoes label {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  padding: .45rem .1rem;
+  border-top: 1px solid var(--linha);
+  cursor: pointer;
+}
+.opcoes input { accent-color: var(--rota); }
+.opcoes span { margin-left: auto; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+.numeros { display: grid; grid-template-columns: repeat(3, auto); gap: .8rem 1rem; }
+.numeros .grande { grid-column: 1 / -1; }
+.numeros dt { color: var(--tinta-2); font-size: .88rem; }
+.numeros dd { font-size: 1.15rem; font-weight: 650; }
+.numeros .grande dd { font-size: 2.9rem; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+
+.perfil figcaption { display: flex; justify-content: space-between; margin-bottom: .3rem; font-size: .88rem; font-weight: 600; }
+.perfil figcaption span { color: var(--tinta-2); font-weight: 400; }
+.grafico { position: relative; height: 130px; border-radius: 6px; touch-action: pan-y; cursor: crosshair; }
+.grafico svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.grafico text { fill: var(--tinta-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.grade { stroke: var(--linha); stroke-width: 1; }
+.area { fill: var(--rota); opacity: .1; }
+.linha { fill: none; stroke: var(--rota); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mira { stroke: var(--tinta-2); stroke-width: 1; }
+.alvo { fill: var(--rota); stroke: var(--papel); stroke-width: 2; }
+.dica {
+  position: absolute;
+  bottom: 100%;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: .82rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, .6rem);
+}
+
+/* O botão acompanha a rolagem: baixar é o que a pessoa veio fazer */
+.entrega {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -1.1rem;
+  padding: .7rem 1.1rem;
+  background: var(--papel);
+  border-top: 1px solid var(--linha);
+}
+.entrega p { margin-top: .35rem; color: var(--tinta-2); font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
+#baixar { width: 100%; padding: .85rem; border-radius: 10px; font-size: 1.1rem; }
+
+.avisos { display: grid; gap: .5rem; list-style: none; }
+.avisos:empty { display: none; }
+.avisos li { padding: .6rem .8rem; border: 1px solid var(--linha); border-radius: 8px; background: var(--cartao); font-size: .92rem; overflow-wrap: anywhere; }
+details { font-size: .92rem; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: .5rem; color: var(--tinta-2); }
+
+/* ------------------------------------------------------------------ mapa */
+.leaflet-container { font: inherit; }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; }
+#mapa.leaflet-grab { cursor: crosshair; }
+#mapa .leaflet-interactive { cursor: pointer; }
+#mapa .contorno { stroke: var(--contorno); stroke-width: 10; stroke-opacity: .9; }
+#mapa .traco { stroke: var(--rota); stroke-width: 5; }
+#mapa .outra { stroke: var(--alternativa); stroke-width: 5; stroke-opacity: .75; }
+#mapa .outra:hover { stroke-opacity: 1; }
+#mapa .parada { fill: var(--contorno); fill-opacity: 1; stroke: var(--tinta); stroke-width: 3; }
+#mapa .parada.fim { fill: var(--tinta); stroke: var(--contorno); }
+#mapa .parada.passagem { fill: var(--rota); stroke: var(--contorno); stroke-width: 2; }
+#mapa .cursor { fill: var(--rota); fill-opacity: 1; stroke: var(--contorno); stroke-width: 3; }
+.pino {
+  border: 4px solid var(--rota);
+  border-radius: 50%;
+  background: var(--contorno);
+  box-shadow: 0 1px 5px rgb(0 0 0 / .45);
+}
+
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.55) brightness(.9) contrast(.85); }
+  .leaflet-container .leaflet-control-attribution, .leaflet-bar a { background: var(--cartao); color: var(--tinta-2); }
+  .leaflet-bar a { border-color: var(--linha); }
+  .leaflet-container .leaflet-control-attribution a { color: var(--tinta); }
+}
+
+.sem-mapa #mapa { display: none; }
+.sem-mapa #orientacao { position: static; max-width: none; margin: 1.1rem 1.1rem 0; }
+.sem-mapa[data-tela="rota"] .palco { height: auto; }
+
+@media (min-width: 60rem) {
+  [data-tela="rota"] { flex-direction: row; height: 100dvh; }
+  [data-tela="rota"] .painel { width: 25rem; flex: none; align-content: start; overflow-y: auto; scrollbar-width: thin; }
+  [data-tela="rota"] .palco { order: 0; flex: 1; height: 100%; }
+  .entrega { bottom: -1.1rem; } /* desconta o espaçamento de baixo do painel */
+
+  /* A altimetria sai do painel e vira uma faixa embaixo do mapa, larga e sempre à vista */
+  .perfil {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 25rem;
+    height: 10.5rem;
+    padding: .7rem 1.1rem;
+    background: var(--papel);
+    border: solid var(--linha);
+    border-width: 1px 0 0 1px;
+  }
+  body:has(.perfil:not([hidden])) .palco { height: calc(100% - 10.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
